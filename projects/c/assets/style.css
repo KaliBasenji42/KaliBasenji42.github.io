@@ -357,12 +357,6 @@ footer {
   animation-timing-function: linear;
 }
 
-#i.rat-cont > #rainbow {
-  width: 100%;
-  height: 100%;
-  
-}
-
 @keyframes rainbowI {
   0% {filter: hue-rotate(0deg) saturate(4);}
   100% {filter: hue-rotate(360deg) saturate(4);}

@@ -494,6 +494,7 @@ fun.key = `
 $ - Repeated Random+
 5 - BG Color
 6 - Toggle Explosions (Press 'b')
+7 - Summon Rainbow Rat
 `;
 
 fun.elems = []; // Effected elements
@@ -762,7 +763,6 @@ fun.explosionShake = function(reset = false) {
 }
 
 fun.explosion = function(xPos, yPos) {
-  // first: Is first call, should set left and top to 0
   
   console.log('Explosion at: (' + xPos + ', ' + yPos + ')!'); // Log
   
@@ -897,9 +897,107 @@ fun.explosion = function(xPos, yPos) {
   
 }
 
+fun.ratImagePath = 'projects/c/assets/images/'; // Path to rat images
+fun.ratImages = [
+  'Rat1.png',
+  'Rat2.png',
+  'Rat3.png',
+  'Rat4.png',
+  'Rat5.png',
+  'Rat6.png',
+  'Rat7.png',
+  'Rat8.png',
+  'Rat9.png'
+]; // File names of rat images
+fun.ratAspectRatios = [
+  '1570 / 1223',
+  '495 / 1271',
+  '1968 / 1526',
+  '960 / 565',
+  '940 / 564',
+  '425 / 204',
+  '999 / 799',
+  '862 / 428',
+  '400 / 219'
+]; // Rat images' aspect ratios
+fun.ratSheet = new CSSStyleSheet ();
+fun.ratSheet.replace(`
+.rat-cont {
+  position: fixed;
+  margin: 0;
+  padding: 0;
+  
+  top: -10vh;
+  left: -10vw;
+  width: 5vw !important;
+  
+  transition: top 4s linear, left 4s linear, rotate 4s linear, transform 4s linear;
+  
+  background-image: radial-gradient(rgba(0,0,255,0.6) 40%, rgba(0,255,255,0.3),rgba(0,0,0,0) 80%);
+  
+  animation-name: rainbowI;
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.rat-cont * {
+  position: absolute;
+  
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes rainbowI {
+  0% {filter: hue-rotate(0deg) saturate(4);}
+  100% {filter: hue-rotate(360deg) saturate(4);}
+}
+`); // Explosion Style Sheet
+
+fun.ratRandomMovement = function(elem, margin) {
+  
+  elem.style.left = '' + Math.random() * (100 - margin) + 'vw';
+  elem.style.top = '' + Math.random() * (100 - margin) + 'vh';
+  elem.style.rotate = '' + Math.random() * (360 * 4) + 'deg';
+  
+  elem.style.transform = 'scale(' + (Math.random() + 1) + ',' + (Math.random() + 1) + ')';
+  
+}
+
+fun.rat = function() {
+  
+  // Image Path
+  
+  let rand = Math.floor(Math.random() * fun.ratImages.length);
+  
+  let rootDir = window.location.href.search('project') < 0; // Whether we are on the homepage
+  
+  let ratImageSrc = fun.ratImagePath + fun.ratImages[rand]; // Image source
+  if(!rootDir) ratImageSrc = '../../' + ratImageSrc;
+  
+  console.log('Summoned Rainbow Rat (' + ratImageSrc + ')'); // Log
+  
+  // Element
+  
+  let ratElem = document.createElement('div'); // Create rat container elem
+  ratElem.className = 'rat-cont'; // Class
+  ratElem.style.aspectRatio = fun.ratAspectRatios[rand]; // Set aspect ratio
+  document.querySelector('body').appendChild(ratElem); // Add to body
+  
+  let ratImage = document.createElement('img'); // Create rat image elem
+  ratElem.appendChild(ratImage); // Add to rat container
+  ratImage.src = ratImageSrc; // Set image source
+  ratImage.alt = ratImageSrc; // Set image alt
+  
+  // Movement
+  
+  let interval = setInterval(fun.ratRandomMovement, 4000, ratElem, 5);
+  
+}
+
 document.addEventListener('keypress', function() {
   
-  // h - Key/Help!
+  // h - Key/Help
   
   if(event.key == 'h' && fun.triggered2) {
     
@@ -911,7 +1009,7 @@ document.addEventListener('keypress', function() {
   
   if(event.key == '1' && fun.triggered2) {
     
-    window.alert('Hello!\nTry pressing "$@" with different numbers :P\n"$@h" for key');
+    window.alert('Hello!\nTry pressing "$@" followed by different numbers :P\n"$@h" for key');
     
   }
   
@@ -1016,6 +1114,16 @@ document.addEventListener('keypress', function() {
       clearInterval(shakeInterval);
       fun.explosionShake(true);
     }, 1000); // Stop
+    
+  }
+  
+  // 7 - Rainbow Rat
+  
+  if(event.key == '7' && fun.triggered2) {
+    
+    document.adoptedStyleSheets.push(fun.ratSheet); // Add style sheet
+    
+    fun.rat(); // Call
     
   }
   

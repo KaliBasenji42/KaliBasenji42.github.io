@@ -48,7 +48,7 @@ function randomMovement(elem, margin) {
   
   elem.style.transform = 'scale(' + (Math.random() + 1) + ',' + (Math.random() + 1) + ')';
   
-} 
+}
 
 function iterateText() {
   
