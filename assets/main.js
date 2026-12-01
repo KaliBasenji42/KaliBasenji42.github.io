@@ -494,7 +494,8 @@ fun.key = `
 $ - Repeated Random+
 5 - BG Color
 6 - Toggle Explosions (Press 'b')
-7 - Summon Rainbow Rat
+7 - Summon Rainbow Rat (Press 'c' to toggle bagels)
+& - Summon 100 Rainbow Rats
 `;
 
 fun.elems = []; // Effected elements
@@ -897,7 +898,10 @@ fun.explosion = function(xPos, yPos) {
   
 }
 
+fun.ratActive = false; // Wether it has been activated
+fun.ratBagelsActive = false; // Wether bagels are active
 fun.ratImagePath = 'projects/c/assets/images/'; // Path to rat images
+fun.ratBagelsImage = 'Bagels.png'; // File name of bagels image
 fun.ratImages = [
   'Rat1.png',
   'Rat2.png',
@@ -929,7 +933,7 @@ fun.ratSheet.replace(`
   
   top: -10vh;
   left: -10vw;
-  width: 5vw !important;
+  width: 5vw;
   
   transition: top 4s linear, left 4s linear, rotate 4s linear, transform 4s linear;
   
@@ -952,27 +956,69 @@ fun.ratSheet.replace(`
   0% {filter: hue-rotate(0deg) saturate(4);}
   100% {filter: hue-rotate(360deg) saturate(4);}
 }
+
+#bagels {
+  display: none;
+  position: fixed;
+  
+  top: 0;
+  left: 0;
+  
+  width: 5vw;
+  aspect-ratio: 429 / 286;
+}
 `); // Explosion Style Sheet
 
-fun.ratRandomMovement = function(elem, margin) {
+fun.ratMovement = function(elem, margin) {
   
-  elem.style.left = '' + Math.random() * (100 - margin) + 'vw';
-  elem.style.top = '' + Math.random() * (100 - margin) + 'vh';
-  elem.style.rotate = '' + Math.random() * (360 * 4) + 'deg';
+  if(fun.ratBagelsActive) { // Move to bagels
+    elem.style.left = '' + fun.mouseX + 'px';
+    elem.style.top = '' + fun.mouseY + 'px';
+  }
+  else { // Random
+    elem.style.left = '' + Math.random() * (100 - margin) + 'vw';
+    elem.style.top = '' + Math.random() * (100 - margin) + 'vh';
+  }
+  
+  elem.style.rotate = '' + Math.floor(Math.random() * (360 * 4)) + 'deg';
   
   elem.style.transform = 'scale(' + (Math.random() + 1) + ',' + (Math.random() + 1) + ')';
   
 }
 
-fun.rat = function() {
+fun.ratInitBagels = function() {
   
   // Image Path
   
-  let rand = Math.floor(Math.random() * fun.ratImages.length);
+  let rootDir = window.location.href.search('project') < 0; // Whether we are on the homepage
+  
+  let bagelsImageSrc = fun.ratImagePath + fun.ratBagelsImage; // Image source
+  if(!rootDir) bagelsImageSrc = '../../' + bagelsImageSrc;
+  
+  console.log('Init Bagels (' + bagelsImageSrc + ')'); // Log
+  
+  // Element
+  
+  fun.bagelsElem = document.createElement('img'); // Create bagels image elem
+  fun.bagelsElem.id = 'bagels'; // ID
+  document.querySelector('body').appendChild(fun.bagelsElem); // Add to body
+  fun.bagelsElem.src = bagelsImageSrc; // Set image source
+  fun.bagelsElem.alt = bagelsImageSrc; // Set image alt
+  
+}
+
+fun.rat = function(index = -1) {
+  // index is a specific index of a rat image. If out of range: Random
+  
+  // Image Path
+  
+  if(index < 0 || index >= fun.ratImages.length) { // Out of range
+    index = Math.floor(Math.random() * fun.ratImages.length); // Random
+  }
   
   let rootDir = window.location.href.search('project') < 0; // Whether we are on the homepage
   
-  let ratImageSrc = fun.ratImagePath + fun.ratImages[rand]; // Image source
+  let ratImageSrc = fun.ratImagePath + fun.ratImages[index]; // Image source
   if(!rootDir) ratImageSrc = '../../' + ratImageSrc;
   
   console.log('Summoned Rainbow Rat (' + ratImageSrc + ')'); // Log
@@ -981,7 +1027,7 @@ fun.rat = function() {
   
   let ratElem = document.createElement('div'); // Create rat container elem
   ratElem.className = 'rat-cont'; // Class
-  ratElem.style.aspectRatio = fun.ratAspectRatios[rand]; // Set aspect ratio
+  ratElem.style.aspectRatio = fun.ratAspectRatios[index]; // Set aspect ratio
   document.querySelector('body').appendChild(ratElem); // Add to body
   
   let ratImage = document.createElement('img'); // Create rat image elem
@@ -991,7 +1037,7 @@ fun.rat = function() {
   
   // Movement
   
-  let interval = setInterval(fun.ratRandomMovement, 4000, ratElem, 5);
+  let interval = setInterval(fun.ratMovement, 4000, ratElem, 5);
   
 }
 
@@ -1123,7 +1169,35 @@ document.addEventListener('keypress', function() {
     
     document.adoptedStyleSheets.push(fun.ratSheet); // Add style sheet
     
+    if(!fun.ratActive) fun.ratInitBagels(); // Initiate bagels if first call
+    
+    fun.ratActive = true; // Activate
+    
     fun.rat(); // Call
+    
+  }
+  
+  if(event.key == '&' && fun.triggered2) {
+    
+    document.adoptedStyleSheets.push(fun.ratSheet); // Add style sheet
+    
+    if(!fun.ratActive) fun.ratInitBagels(); // Initiate bagels if first call
+    
+    fun.ratActive = true; // Activate
+    
+    for(let i = 0; i < 100; i++) { // Repeated call
+      setTimeout(fun.rat, 100*i);
+    }
+  }
+  
+  if(event.key == 'c' && fun.ratActive) { // Toggle Bagels
+    
+    fun.ratBagelsActive = !fun.ratBagelsActive; // Toggle
+    
+    if(fun.ratBagelsActive) fun.bagelsElem.style.display = 'block';
+    else fun.bagelsElem.style.display = 'none';
+    
+    console.log('Bagels Active: ' + fun.ratBagelsActive); // Log
     
   }
   
@@ -1144,6 +1218,14 @@ document.addEventListener('mousemove', function() {
   if(fun.explosionActive) {
     fun.mouseX = event.pageX;
     fun.mouseY = event.pageY;
+  }
+  
+  if(fun.ratBagelsActive) {
+    fun.mouseX = event.clientX;
+    fun.mouseY = event.clientY;
+    
+    fun.bagelsElem.style.left = 'calc(' + fun.mouseX + 'px - 2.5vw)';
+    fun.bagelsElem.style.top = 'calc(' + fun.mouseY + 'px - 4vw)';
   }
   
 });
