@@ -8,22 +8,9 @@ let timeout;
 
 // Functions
 
-function redirect(href) {
-  window.location.href = href;
-}
-
-function load(href) {
-  
-  document.querySelector('body').style = "animation-name: unload;" + 
-                                         "animation-duration: 0.5s;";
-  
-  timeout = setTimeout(redirect, 500, href);
-  
-}
-
 function shortcut(key, altKey, href) {
   
-  keyPressed = event.key == key || event.key == altKey
+  keyPressed = event.key == key || event.key == altKey;
   
   current = window.location.href.substring(window.location.href.lastIndexOf('/') + 1);
   
