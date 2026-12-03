@@ -948,6 +948,8 @@ fun.ratSheet.replace(`
   display: none;
   position: fixed;
   
+  transition: none !important;
+  
   top: 0;
   left: 0;
   
