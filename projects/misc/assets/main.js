@@ -13,9 +13,9 @@ const bodyHTML = `
   
   `;
 
-const chapters = ['poems.html', 'null.html'];
+const chapters = ['poems.html'];
 
-const chapterNames = ['Poems', '████'];
+const chapterNames = ['Poems'];
 
 for(let i = 0; i < chapterNames.length; i++) chapterNames[i] = (i + 1) + ' | ' + chapterNames[i];
 

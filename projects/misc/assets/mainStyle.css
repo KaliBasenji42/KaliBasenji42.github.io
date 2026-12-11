@@ -2,6 +2,16 @@
 
 li {font-size: 1.125rem;}
 
+blockquote {
+  padding: 0 1em;
+  
+  font-size: 1rem;
+  
+  background-color: rgba(128, 128, 128, 0.25);
+  color: rgba(64, 64, 64, 1);
+  border-left: .25em solid rgba(64, 64, 64, 0.25);
+}
+
 /* Navigation */
 
 .nav, .navArrow {
