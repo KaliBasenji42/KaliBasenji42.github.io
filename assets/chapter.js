@@ -1,6 +1,6 @@
 // Variables and Constants
 
-let chapter = 0; // Current page/chapter position
+let chapter = -1; // Current page/chapter position
 
 for(i = 0; i < chapters.length; i++) { // Search chapters array to find current
   
@@ -64,14 +64,18 @@ function TOCList() {
 
 // Set Elements
 
-let title = document.getElementsByTagName('title'); // Get element
+if(chapter >= 0) { // If an actual chapter
+  
+  let title = document.getElementsByTagName('title'); // Get element
 
-for(let i = 0; i < title.length; i++) {
-  title[i].innerHTML = chapterNames[chapter]; // Set title to chapter name
-}
+  for(let i = 0; i < title.length; i++) {
+    title[i].innerHTML = chapterNames[chapter]; // Set title to chapter name
+  }
 
-if(title.length == 0) for(let i = 0; i < head.length; i++) { // Add title if none
-  head[i].innerHTML += '<title>' + chapterNames[chapter] + '</title>';
+  if(title.length == 0) for(let i = 0; i < head.length; i++) { // Add title if none
+    head[i].innerHTML += '<title>' + chapterNames[chapter] + '</title>';
+  }
+
 }
 
 // Events
