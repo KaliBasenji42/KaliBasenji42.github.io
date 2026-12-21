@@ -6,6 +6,10 @@ const body = document.getElementsByTagName("body");
 
 let timeout;
 
+let rootDir = window.location.href.search('project') < 0; // Whether we are on the homepage
+
+let externalLinks; // List of external links
+
 // Functions
 
 function shortcut(key, altKey, href) {
@@ -104,9 +108,27 @@ if(typeof bodyHTML !== 'undefined') for(let i = 0; i < body.length; i++) body[i]
 // Events
 
 document.addEventListener('DOMContentLoaded', function () {
+  
+  // Load
+  
   document.querySelector('body').style = "animation-name: load;" +
                                          "animation-duration: 1s;";
   fun.load();
+  
+  // External Link
+  
+  externalLinks = document.querySelectorAll('[rel~="external"]');
+  
+  let externalSrc = '../../assets/image/external.png';
+  
+  if(rootDir) {
+    externalSrc = 'assets/image/external.png'
+  }
+  
+  for(let externalLink of externalLinks) { // Add external link image
+    externalLink.innerHTML += '<img src="' + externalSrc + '" title="External Website" class="external"></img>';
+  }
+  
 });
 
 // Theme
@@ -756,9 +778,6 @@ fun.explosion = function(xPos, yPos) {
   
   // Play Audio
   
-  let rootDir = window.location.href.search('project') < 0; // Whether we are on the homepage
-  //console.log('Homepage: ' + rootDir);
-  
   let boom; // Boom audio
   let boomFile = 'assets/audio/boom.mp3'; // File Path
   if(Math.random() < 0.1) boomFile = 'assets/audio/meow.mp3'; // Goofy Boom (Rare)
@@ -979,8 +998,6 @@ fun.ratInitBagels = function() {
   
   // Image Path
   
-  let rootDir = window.location.href.search('project') < 0; // Whether we are on the homepage
-  
   let bagelsImageSrc = fun.ratImagePath + fun.ratBagelsImage; // Image source
   if(!rootDir) bagelsImageSrc = '../../' + bagelsImageSrc;
   
@@ -1004,8 +1021,6 @@ fun.rat = function(index = -1) {
   if(index < 0 || index >= fun.ratImages.length) { // Out of range
     index = Math.floor(Math.random() * fun.ratImages.length); // Random
   }
-  
-  let rootDir = window.location.href.search('project') < 0; // Whether we are on the homepage
   
   let ratImageSrc = fun.ratImagePath + fun.ratImages[index]; // Image source
   if(!rootDir) ratImageSrc = '../../' + ratImageSrc;

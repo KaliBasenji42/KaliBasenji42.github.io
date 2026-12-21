@@ -194,3 +194,7 @@ tr {border: 1px solid;}
   height: 100%;
   object-fit: contain;
 }
+
+.webButtonCont .external {
+  display: none;
+}

@@ -202,3 +202,7 @@ div.navArrow {
   text-align: center;
   color: rgb(96, 96, 96);
 }
+
+.external {
+  height: 1em;
+}
