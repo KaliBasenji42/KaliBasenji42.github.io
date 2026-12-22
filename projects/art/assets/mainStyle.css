@@ -23,7 +23,7 @@ table {
   transition: transform 1s;
 }
 
-.imgCont > img {
+.imgCont > * {
   width: 100%;
   height: 100%;
   object-fit: contain;
