@@ -1,0 +1,13 @@
+# Most content here is under a GPL v2 or CC BY-NC-SA 4.0 License. Respect my rights.
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-Agent: __usage_ai-training
+Disallow: /
