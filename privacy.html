@@ -1,0 +1,269 @@
+<!--Start-->
+
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+<!--End-->
+  <title>Privacy Policy</title>
+<!--Start-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <link href="assets/mainStyle.css" rel="stylesheet" type="text/css">
+  <link href="assets/icon.png" rel="icon" id="icon">
+</head>
+
+<!--End-->
+
+<body style="background-color: rgb(224, 160, 244);">
+  
+<!--Start-->
+  
+  <div id="linkWarn" style="text-align: center; font-size: 1em; background: rgb(255, 128, 128); position: fixed; padding: 0.5rem; right: 1rem; bottom: 1rem; font-weight: bold; z-index: 1;" title="Java Script does not seem to be linked. Most features and some content may be missing.">
+    ⚠️JS
+  </div>
+  
+  <script src="assets/areFilesLinked.js"></script>
+  
+  <script src="assets/main.js"></script>
+  
+<!--End-->
+  
+  <style>
+    body {font-size: 1.125em;}
+    
+    table {
+      border: 1px solid;
+      border-collapse: collapse;
+      background-color: rgb(240, 240, 240);
+    }
+    th {border: 1px solid;}
+    td {border: 1px solid; padding-left: 0.5em; padding-right: 0.5em;}
+    tr {border: 1px solid;}
+    
+    blockquote {
+      margin: 1em 0 1em 0;
+      padding: .25em;
+      
+      background-color: rgba(128, 128, 128, 0.25);
+      
+      border-left: .25em solid rgba(64, 64, 64, 0.25);
+    }
+  </style>
+  
+  <h1>Privacy Policy</h1>
+  
+  <div>Last Updated January 1st 2027</div>
+  
+  <blockquote>Note: I am just one guy (with the occasional help of my friends). And I currently run this site out of a small local server (I may expand to more local hardware).</blockquote>
+  
+  <h2>Overview</h2>
+  
+  <h3>Table of Contents</h3>
+  
+  <ol start="0">
+    <li><a href="#s0">Definitions</a></li>
+    <li><a href="#s1">Data Collected</a></li>
+    <li><a href="#s2">Data Retention</a></li>
+    <li><a href="#s3">Data Use</a></li>
+    <li><a href="#s4">Third Parties</a></li>
+    <li><a href="#s5">Contact Information</a></li>
+  </ol>
+  
+  <h3>Summary</h3>
+  
+  <table>
+    <tr>
+      <th>Data Collected</th><th>Purpose/Use</th><th>Retention</th><th>Storage Location</th>
+    </tr>
+    <tr>
+      <td>Date and time of request/visit</td><td>Logging for debug and security</td><td>15 days*</td><td>My local server</td>
+    </tr>
+    <tr>
+      <td>Requested page/file & referer page</td><td>Logging for debug and security</td><td>15 days*</td><td>My local server</td>
+    </tr>
+    <tr>
+      <td>Request status</td><td>Logging for debug and security</td><td>15 days*</td><td>My local server</td>
+    </tr>
+    <tr>
+      <td>User Agent (Browser and OS as claimed by browser)</td><td>Logging for debug and security</td><td>15 days*</td><td>My local server</td>
+    </tr>
+    <tr>
+      <td>Data submitted by user (treated as public)</td><td>Public display (e.g. scoreboard)</td><td>Indefinite</td><td>My local server</td>
+    </tr>
+    <tr>
+      <td>Data Cloudflare, Inc. (Tunnel) Collects</td><td>See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="external opener">Cloudflare's Privacy Policy</a></td><td>?</td><td>Cloudflare's Servers</td>
+    </tr>
+    <tr>
+      <td>localStorage Data**</td><td>Your personal use</td><td>As long as you wish</td><td>Your browser</td>
+    </tr>
+  </table>
+  
+  <div>*Data may be archived for investigation into security or server errors.</div>
+  
+  <div>**This data is stored completely locally within your browser. Anyone (and no one else) with access to browser has access to this data. You can <a href="./#localStorage" target="_blank" rel="opener">delete, export, and import this data</a>.</div>
+  
+  <p>Data I collect is not sold or rented to third parties, nor is it used or shared for marketing or advertisements.</p>
+  
+  <p>I will not use data I collect for training of AI.</p>
+  
+  <p>My website does not track users or use analytics attached to a specific user (only logging is collected for its own purpose)..</p>
+  
+  <h2 id="s0">0. Definitions</h2>
+  
+  <ol>
+    <li>"I"/"Me": The site and server owner. I will usually use the alias Uranium6Fluoride (UF6 for short).</li>
+    <li>"You": The client/user connecting to this server (the server this page is currently hosted on).</li>
+  </ol>
+  
+  <h2 id="s1">1. Data Collected</h2>
+  
+  <h3>A. Server Logs</h3>
+  
+  <p>My server uses the default nginx log configuration. So my server will log:</p>
+  
+  <ol>
+    <li>IP Address request came from (different from your IP Address)*</li>
+    <li>Date and time requested/visited by you</li>
+    <li>Requested page/file & referer page (the URL you visited and files requested by that page)</li>
+    <li>Request status (e.g.: 404; not found, 200; success)</li>
+    <li>User Agent (Browser and OS as claimed by browser)</li>
+  </ol>
+  
+  <div>*This is normally just my own server's Localhost IP Address (127.0.0.1), as I use a Cloudflare Tunnel (more information under "4. Third Parties").</div>
+  
+  <h4>Detailed Example</h4>
+  
+  <p>An example of an access log is given below. My server also has error logs containing similar information.</p>
+  
+  <code>127.0.0.1 - - [01/Jan/2027:20:45:45 +0000] "GET /assets/icon.png HTTP/1.1" 200 354 "https://xeroideas.org/" "Mozilla/5.0 (X11; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0"</code>
+  
+  <ul>
+    <li><code>127.0.0.1</code>: Localhost IP Address (my server referencing itself)</li>
+    <li><code>[01/Jan/2027:20:45:45 +0000]</code>: Date and time (UTC)</li>
+    <li><code>"GET /assets/icon.png HTTP/1.1"</code>: File requested. In this case, my website's icon image</li>
+    <li><code>200</code>: Request status (successful)</li>
+    <li><code>354</code>: File size in bytes</li>
+    <li><code>"https://xeroideas.org/"</code>: Page request is sent from (refer page). In this case, my website homepage</li>
+    <li><code>"Mozilla/5.0 (X11; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0"</code>: Browser and OS information given by browser (User Agent). In this case, a Firefox based browser on a Linux system.</li>
+  </ul>
+  
+  <h3>B. Remotely Stored Data</h3>
+  
+  <p>Some pages on this site may ask you for data or user input that would be sent to my server (Remotely Stored Data) (e.g. for a game scoreboard or a game requiring data from many users). Note that this would be marked as data going to a remote server. This will always be optional. This should not be sensitive data. This data should be treated as public. Do not submit any sensitive data to this site.</p>
+  
+  <blockquote>Note: Much of the pages on my site use javascript ran locally within your browser. For storage of data, for personal use, I have implemented localStorage. This is data stored only in your browser and not on remote servers. More information on my <a href="./#localStorage" target="_blank" rel="opener">Homepage</a>.</blockquote>
+  
+  <h3>C. Data not Collected</h3>
+  
+  <p>A non exhaustive list of data NOT collected includes:</p>
+  
+  <ul>
+    <li>Email addresses</li>
+    <li>Legal name</li>
+    <li>Passwords</li>
+    <li>Cookies</li>
+  </ul>
+  
+  <p>My website does not track users or use analytics attached to a specific user (only logging is collected for its own purpose).</p>
+  
+  <blockquote>Note: It would be possible to use data I collect in conjunction with other data (that I do not collect) to track your internet activity (such a large database of HTTP Requests with dates, User Agents, and personally identifiable information). Although, due to the short-lived nature of my logs and small scale of my server, this risk should be minimal. It is my opinion, that larger scale and longer lived logs by other websites with more complex and less secure infrastructure is of higher risk.</blockquote>
+  
+  <h2 id="s2">2. Data Retention</h2>
+  
+  <h3>A. Server Logs</h3>
+  
+  <p>Nginx logs are automatically deleted after 15 days (assuming no server errors). I may archive and use this data if security or server errors (or similar) occur. Once errors are resolved, old logs will be deleted.</p>
+  
+  <h3>B. Remotely Stored Data</h3>
+  
+  <p>Remotely Stored Data is stored indefinitely. If you have submitted incorrect/sensitive information I may (or may not) be able to correct it.</p>
+  
+  <p>Examples of data I will likely edit or remove on request:</p>
+  
+  <ul>
+    <li>Data that is incorrect due to a bug in my website:</li>
+    <ul>
+      <li>Data with numbers that should be impossible for normal use to create</li>
+      <li>Data formatted/stored in an incorrect way or way that causes bugs</li>
+    </ul>
+    <li>Sensitive information</li>
+    <ul>
+      <li>You mistakenly inputted your real name or other personally identifiable information (no page on my website will ask for this information)</li>
+    </ul>
+  </ul>
+  
+  <blockquote>Note: Due to the anonymous nature of this data, I will likely not be able to remove or edit data from a specific person.</blockquote>
+  
+  <h2 id="s3">3. Data Use</h2>
+  
+  <p>Data I collect is not sold or rented to third parties, nor is it used or shared for marketing or advertisements.</p>
+  
+  <p>I will not use data I collect for training of AI.</p>
+  
+  <h3>A. Server Logs</h3>
+  
+  <p>Server logs are used purely for debugging and security.</p>
+  
+  <h3>B. Remotely Stored Data</h3>
+  
+  <p>Remotely Stored Data would be displayed publicly for things like scoreboards or other information that is non-identifiable and accessible to the public.</p>
+  
+  <p>Another example might be a game where a user presses a button, and depending on the button pressed, it will update a database that may change another users experience and/or the database is used to publicly display anonymous statistics.</p>
+  
+  <h2 id="s4">4. Third Parties</h2>
+  
+  <h3>A. Cloudflare</h3>
+  
+  <p>I use a <a href="https://developers.cloudflare.com/tunnel/" target="_blank" rel="external opener">Cloudflare Tunnel</a> to connect you to my server. This is done to allow me to use a domain (xeroideas.org), and do it in a way that is secure.</p>
+  
+  <p>Cloudflare has their own <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="external opener">Privacy Policy</a>.</p>
+  
+  <p>As of January 1st 2026, Cloudflare collects the following on End Users: "...may include but is not limited to IP addresses, traffic routing data, system configuration information, and other information about traffic to and from Customers' websites, devices, applications, and/or networks." (This may change, and is outside of my control).</p>
+  
+  <h3>B. External Links</h3>
+  
+  <p>My website has many links. Some of which go to external websites with their own privacy policy. Most of these links should have an image next to them indicating that they link to an external domain (<a href="javascript:;" rel="external">Fake Example</a>). In any case, any URL without the domain or subdomain of "xeroideas.org" leads to an external website.</p>
+  
+  <h2 id="s5">5. Contact Information</h2>
+  
+  <p>If you would like to contact me for any reason, you may email my alias email: <a href="mailto:code.strike366@passinbox.com" rel="author">code.strike366@passinbox.com</a>.</p>
+  
+  <p>I am also somewhat active on Mastodon. My handle is: <a href="https://furry.engineer/@uranium6fluoride" target="_blank" rel="external opener">@uranium6fluoride@furry.engineer</a>.</p>
+  
+<!--Start-->
+  
+  <footer>
+    <div>
+      KaliBasenji42's Website<br>
+      Copyright (C) 2025  KaliBasenji42<br><br>
+      
+      This program is free software; you can redistribute it and/or modify
+      it under the terms of the GNU General Public License as published by
+      the Free Software Foundation; version 2 of the License.<br><br>
+      
+      This program is distributed in the hope that it will be useful,
+      but WITHOUT ANY WARRANTY; without even the implied warranty of
+      MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+      GNU General Public License for more details.<br><br>
+      
+      You should have received a copy of the GNU General Public License along
+      with this program; if not, write to the Free Software Foundation, Inc.,
+      51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.<br><br>
+      
+      <a href="../../LICENSE.md" target="_blank" rel="license opener">Attached License</a><br>
+      <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html" target="_blank" rel="license opener external">GPL v2</a><br>
+      <a href="https://github.com/KaliBasenji42" target="_blank" rel="author opener external">KaliBasenji42's Github</a><br>
+      <a href="mailto:code.strike366@passinbox.com" rel="author">Email</a>
+    </div>
+  </footer>
+  
+  <button id="themeButton" onclick="nextTheme(1)" title="Change Theme">◪</button>
+  
+</body>
+
+</html>
+
+<!--End-->
+
+
